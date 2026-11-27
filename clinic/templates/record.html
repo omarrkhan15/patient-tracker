@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+  <a class="back" href="/doctor/patients">Assigned patients</a>
+  <header class="heading">
+    <div>
+      <h1>{{ patient.account.name }}</h1>
+      <code>{{ patient.code }}</code>
+    </div>
+    <a class="primary" href="/doctor/patients/{{ patient.code }}/add-visit">Add visit</a>
+  </header>
+  <nav class="tabs" aria-label="Patient record sections">
+    <a href="?tab=history"
+       {% if tab == 'history' %}aria-current="page"{% endif %}>History</a>
+    <a href="?tab=reports"
+       {% if tab == 'reports' %}aria-current="page"{% endif %}>Reports</a>
+    <a href="?tab=medicines"
+       {% if tab == 'medicines' %}aria-current="page"{% endif %}>Medicines</a>
+  </nav>
+  <section class="card">
+    {% if tab == "reports" %}
+      <h2>Lab reports</h2>
+      {% include "file_rows.html" %}
+    {% else %}
+      {% if tab == "medicines" %}
+        <h2>Current self-reported medicines</h2>
+        <p class="reading">{{ latest.data.medicines|default:"Not provided"|linebreaksbr }}</p>
+        <h3>Medicine history</h3>
+      {% else %}
+        <h2>Record history</h2>
+      {% endif %}
+      <ul class="rows">
+        {% for r in page %}
+          <li>
+            <div>
+              <small>{{ r.at|date:"j M Y" }} · {% if r.kind == "visit" %}{{ r.item.doctor.account.name }}{% else %}Patient submission{% endif %}
+              </small>
+              {% if tab == "medicines" %}
+                {% if r.kind == "visit" %}
+                  <b>Prescription</b>
+                  <p>{{ r.item.data.prescription|linebreaksbr }}</p>
+                {% else %}
+                  <b>Reported medicines</b>
+                  <p>{{ r.item.data.medicines|default:"Not provided"|linebreaksbr }}</p>
+                {% endif %}
+              {% elif r.kind == "visit" %}
+                <a href="/records/{{ patient.code }}/visits/{{ r.pk }}">{{ r.item.data.diagnosis }}</a>
+              {% else %}
+                <a href="/doctor/patients/{{ patient.code }}/history/{{ r.pk }}">Submitted medical history</a>
+                {% if not r.item.seen %}
+                  <span class="badge">New</span>
+                {% endif %}
+              {% endif %}
+            </div>
+          </li>
+        {% empty %}
+          <li class="empty">No entries recorded yet.</li>
+        {% endfor %}
+      </ul>
+      {% include "pager.html" %}
+    {% endif %}
+  </section>
+{% endblock %}

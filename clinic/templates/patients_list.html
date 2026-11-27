@@ -1,0 +1,21 @@
+<p class="count">{{ page.paginator.count }} patient{{ page.paginator.count|pluralize }}</p>
+<div class="table">
+  <div class="tr th">
+    <span>Patient</span>
+    <span>Last visit</span>
+  </div>
+  {% for p in page %}
+    <div class="tr">
+      <div>
+        <a href="/doctor/patients/{{ p.code }}">{{ p.account.name }}</a>
+        <small>{{ p.code }}</small>
+      </div>
+      <div>
+        <span class="moblabel">Last visit</span>{{ p.last_visit|date:"j M Y"|default:"No past visit" }}
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty">No matching assigned patients.</p>
+  {% endfor %}
+</div>
+{% include "pager.html" %}

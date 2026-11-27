@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#145b53">
+    <title>{{ title }} · Patient Tracker</title>
+    <link rel="icon" href="{% static 'clinic/mark.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'clinic/style.css' %}">
+    <script defer src="{% static 'clinic/app.js' %}"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="sitehead">
+      <a class="brand" href="/">
+      <img src="{% static 'clinic/mark.svg' %}" alt="" width="40" height="40">Patient Tracker</a>
+      {% if user.is_authenticated %}
+        <div class="account">
+          <span class="avatar mini">{{ user.name|slice:":1" }}</span>
+          <span class="accountname">
+            <b>{{ user.name }}</b>
+            <small>{{ user.role|title }}</small>
+          </span>
+          <form action="/logout" method="post">
+            {% csrf_token %}
+            <button class="quiet" type="submit">Sign out</button>
+          </form>
+        </div>
+      {% endif %}
+    </header>
+    {% if user.is_authenticated %}
+      <div class="shell">
+        <aside>
+          <button id="menubtn"
+                  class="quiet"
+                  aria-controls="workspace-nav"
+                  aria-expanded="false">Menu</button>
+          <nav id="workspace-nav" aria-label="Workspace">
+            <p class="eyebrow">{{ user.role }} workspace</p>
+            {% for label,url,icon in nav %}
+              <a href="{{ url }}"
+                 {% if url in request.path %}class="active" aria-current="page"{% endif %}>
+                <svg aria-hidden="true" class="icon">
+                  <use href="{% static 'clinic/icons.svg' %}#{{ icon }}">
+                  </use>
+                </svg>{{ label }}</a>
+            {% endfor %}
+          </nav>
+        </aside>
+    {% endif %}
+    <main id="main"
+          class="{% if user.is_authenticated %}workspace{% else %}public{% endif %}">
+      {% for m in messages %}
+        <div class="flash {{ m.tags }}" role="status">{{ m }}</div>
+      {% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+    {% if user.is_authenticated %}
+      </div>
+    {% endif %}
+  </body>
+</html>

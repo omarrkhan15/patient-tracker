@@ -1,0 +1,7 @@
+{
+  "before": "{'History': 4, 'Visit': 6, 'Report': 3, 'Booking': 4, 'Job': 8} sha256=379d5bd038a5f88c5f0573c64798e94d86fcb14e9a9680ff3c24784fd819c491",
+  "after_restart": "{'History': 4, 'Visit': 6, 'Report': 3, 'Booking': 4, 'Job': 8} sha256=379d5bd038a5f88c5f0573c64798e94d86fcb14e9a9680ff3c24784fd819c491",
+  "restored_with_recovered_keys": "{'History': 4, 'Visit': 6, 'Report': 3, 'Booking': 4, 'Job': 8} sha256=379d5bd038a5f88c5f0573c64798e94d86fcb14e9a9680ff3c24784fd819c491",
+  "match": true,
+  "encrypted_backup_bytes": 127457
+}

@@ -1,0 +1,114 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "runs": {
+    "classroom": {
+      "upload_body_socket_write_ms": [
+        2.031,
+        1.584,
+        1.294
+      ],
+      "starting_counts_patients_visits_bookings": [
+        4,
+        4,
+        2
+      ],
+      "milliseconds": {
+        "Sign in": [
+          658.4,
+          603.9,
+          661.7
+        ],
+        "Profile save": [
+          108.2,
+          112,
+          123.6
+        ],
+        "Live search": [
+          35.1,
+          37.3,
+          47.8
+        ],
+        "Record open": [
+          84.2,
+          82.5,
+          96.6
+        ],
+        "Report upload (1 MB)": [
+          172.1,
+          164.1,
+          211.6
+        ],
+        "Booking": [
+          183.9,
+          164.2,
+          207.3
+        ],
+        "Visit save": [
+          120,
+          104.1,
+          120.1
+        ],
+        "Usage query": [
+          30.2,
+          27.7,
+          31.3
+        ]
+      }
+    },
+    "scale": {
+      "upload_body_socket_write_ms": [
+        0.703,
+        1.292,
+        1.612
+      ],
+      "starting_counts_patients_visits_bookings": [
+        10004,
+        10007,
+        2005
+      ],
+      "milliseconds": {
+        "Sign in": [
+          613,
+          626.3,
+          649
+        ],
+        "Profile save": [
+          108,
+          163.9,
+          144.3
+        ],
+        "Live search": [
+          46.6,
+          48.6,
+          50.8
+        ],
+        "Record open": [
+          81,
+          94.8,
+          85
+        ],
+        "Report upload (1 MB)": [
+          192.4,
+          168.1,
+          188.2
+        ],
+        "Booking": [
+          178.1,
+          218.2,
+          225
+        ],
+        "Visit save": [
+          107.7,
+          148,
+          160.1
+        ],
+        "Usage query": [
+          32,
+          29.4,
+          35.3
+        ]
+      }
+    }
+  }
+}

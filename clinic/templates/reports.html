@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <div>
+      <h1>Lab reports</h1>
+      <p>Upload reports for your dedicated doctor to review.</p>
+    </div>
+  </header>
+  <form id="upload"
+        method="post"
+        enctype="multipart/form-data"
+        class="card stack">
+    {% csrf_token %}
+    {% include "fields.html" %}
+    <div>
+      <button class="primary">Upload report</button>
+    </div>
+    <div id="upload-status" role="status"></div>
+  </form>
+  <section class="card">
+    <h2>Saved reports</h2>
+    {% include "file_rows.html" %}
+  </section>
+{% endblock %}

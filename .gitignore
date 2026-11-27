@@ -1,0 +1,9 @@
+.env
+.runtime/
+__pycache__/
+*.pyc
+staticfiles/
+*.sqlite3*
+.venv/
+backups/
+

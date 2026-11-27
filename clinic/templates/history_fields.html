@@ -1,0 +1,44 @@
+<dl class="facts">
+  <div>
+    <dt>Date of birth</dt>
+    <dd>
+      {{ detail.date_of_birth|default:"Not provided" }}
+    </dd>
+  </div>
+  <div>
+    <dt>Gender</dt>
+    <dd>
+      {{ detail.gender|default:"Not provided" }}
+    </dd>
+  </div>
+  <div>
+    <dt>Phone number</dt>
+    <dd>
+      {{ detail.phone|default:"Not provided" }}
+    </dd>
+  </div>
+  <div>
+    <dt>Address</dt>
+    <dd>
+      {{ detail.address|default:"Not provided"|linebreaksbr }}
+    </dd>
+  </div>
+  <div>
+    <dt>Allergies</dt>
+    <dd>
+      {{ detail.allergies|default:"Not provided"|linebreaksbr }}
+    </dd>
+  </div>
+  <div>
+    <dt>Past illnesses</dt>
+    <dd>
+      {{ detail.illnesses|default:"Not provided"|linebreaksbr }}
+    </dd>
+  </div>
+  <div>
+    <dt>Current medicines</dt>
+    <dd>
+      {{ detail.medicines|default:"Not provided"|linebreaksbr }}
+    </dd>
+  </div>
+</dl>

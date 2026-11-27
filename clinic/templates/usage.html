@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <div>
+      <h1>Usage</h1>
+      <p>Registrations and recorded visits · {{ clinic_zone }}</p>
+    </div>
+  </header>
+  <form class="card filter">
+    {% include "fields.html" %}
+    <button class="primary">Apply</button>
+  </form>
+  {% if valid %}
+    <div class="stat single">
+      <small>Patients registered in range</small>
+      <strong>{{ total }}</strong>
+    </div>
+    <section class="card">
+      <h2>Daily saved visits</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Clinic date</th>
+            <th scope="col">Visits</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for day,n in page %}
+            <tr>
+              <td>{{ day|date:"D, j M Y" }}</td>
+              <td>{{ n }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% include "pager.html" %}
+    </section>
+  {% endif %}
+{% endblock %}

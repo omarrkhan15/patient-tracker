@@ -1,0 +1,8 @@
+.runtime
+.venv
+docs
+scripts
+backups
+*.sqlite3*
+Dockerfile
+compose.yaml

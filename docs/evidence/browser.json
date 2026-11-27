@@ -1,0 +1,18 @@
+{
+  "browser": "158.0.8127.36",
+  "channel": "chrome",
+  "patient_viewport": "360x800",
+  "doctor_viewport": "1440x960",
+  "same_visit_path": "/records/PT-EEBC9B2F28FC/visits/6",
+  "patient_id": "PT-EEBC9B2F28FC",
+  "smtp_otp": "received in Mailpit and verified",
+  "signup_to_verification_page_ms": 1581.4,
+  "mailpit_lookup_and_read_ms": 4094.8,
+  "report": "exact PDF bytes reopened as doctor",
+  "booking": "confirmed",
+  "usage": [
+    1,
+    0,
+    2
+  ]
+}

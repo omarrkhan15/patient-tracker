@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <h1>Assignments</h1>
+  </header>
+  <section class="card">
+    <form class="search">
+      <label for="q">Search name or patient ID</label>
+      <div>
+        <input id="q" name="q" type="search" value="{{ q }}">
+        <button class="secondary">Search</button>
+      </div>
+    </form>
+    <ul class="rows">
+      {% for p in page %}
+        <li>
+          <div>
+            <strong>{{ p.account.name }}</strong>
+            <small>{{ p.code }} · {{ p.doctor.account.name|default:"Awaiting doctor assignment" }}</small>
+          </div>
+          <a class="secondary" href="/admin/assignments/{{ p.code }}">Assign doctor</a>
+        </li>
+      {% empty %}
+        <li class="empty">No matching patients.</li>
+      {% endfor %}
+    </ul>
+    {% include "pager.html" %}
+  </section>
+{% endblock %}

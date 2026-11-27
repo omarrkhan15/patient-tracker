@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <h1>Past visits</h1>
+  </header>
+  <section class="card">
+    <h2>Visit history</h2>
+    <ul class="rows">
+      {% for v in page %}
+        <li>
+          <div>
+            <small>{{ v.at|date:"j F Y" }} · {{ v.doctor.account.name }}</small>
+            <a href="/records/{{ patient.code }}/visits/{{ v.pk }}">{{ v.data.diagnosis }}</a>
+          </div>
+        </li>
+      {% empty %}
+        <li class="empty">No visits recorded yet.</li>
+      {% endfor %}
+    </ul>
+    {% include "pager.html" %}
+  </section>
+{% endblock %}

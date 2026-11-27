@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <a class="back" href="{{ back }}">Back</a>
+  <header class="heading">
+    <div>
+      <h1>{{ title }}</h1>
+      {% if subtitle %}
+        <p>{{ subtitle }}</p>
+      {% endif %}
+    </div>
+  </header>
+  <form method="post" class="card formcard stack">
+    {% csrf_token %}
+    {% include "fields.html" %}
+    <div class="actions">
+      <button class="primary">{{ button }}</button>
+      <a class="secondary" href="{{ back }}">Cancel</a>
+    </div>
+  </form>
+{% endblock %}

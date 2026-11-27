@@ -1,0 +1,53 @@
+Creating test database for alias 'default' ('test_patient_tracker_demo')...
+Found 20 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, clinic, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying clinic.0001_initial... OK
+  Applying clinic.0002_search_indexes... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_A1_admin_verified_doctor (clinic.tests.Stories.test_A1_admin_verified_doctor) ... ok
+test_A2_assignment_and_direct_file_access (clinic.tests.Stories.test_A2_assignment_and_direct_file_access) ... ok
+test_A3_deactivation_revokes_open_session (clinic.tests.Stories.test_A3_deactivation_revokes_open_session) ... ok
+test_A4_inclusive_local_counts (clinic.tests.Stories.test_A4_inclusive_local_counts) ... ok
+test_A5_workspace_and_public_role (clinic.tests.Stories.test_A5_workspace_and_public_role) ... ok
+test_D1_assigned_list_order (clinic.tests.Stories.test_D1_assigned_list_order) ... ok
+test_D2_live_search_and_historical_tabs (clinic.tests.Stories.test_D2_live_search_and_historical_tabs) ... ok
+test_D3_receipts_are_per_item_version_and_doctor (clinic.tests.Stories.test_D3_receipts_are_per_item_version_and_doctor) ... ok
+test_D4_save_once_and_patient_handoff (clinic.tests.Stories.test_D4_save_once_and_patient_handoff) ... ok
+test_NFR2_ciphertext_and_role_denials (clinic.tests.Stories.test_NFR2_ciphertext_and_role_denials) ... ok
+test_NFR2_csrf_required_for_writes (clinic.tests.Stories.test_NFR2_csrf_required_for_writes) ... ok
+test_P1_attempt_limit_expiry_and_resend (clinic.tests.Stories.test_P1_attempt_limit_expiry_and_resend) ... ok
+test_P1_email_verification (clinic.tests.Stories.test_P1_email_verification) ... ok
+test_P2_versioned_profile (clinic.tests.Stories.test_P2_versioned_profile) ... ok
+test_P3_report_content_and_boundaries (clinic.tests.Stories.test_P3_report_content_and_boundaries) ... ok
+test_P4_free_slot_booking (clinic.tests.Stories.test_P4_free_slot_booking) ... ok
+test_P5_order_and_detail (clinic.tests.Stories.test_P5_order_and_detail) ... ok
+test_P6_boundary_delivery_per_subscription (clinic.tests.Stories.test_P6_boundary_delivery_per_subscription) ... ok
+test_P6_retry_expiry_and_skip_elapsed_offsets (clinic.tests.Stories.test_P6_retry_expiry_and_skip_elapsed_offsets) ... ok
+test_P4_concurrent_last_slot (clinic.tests.BookingRace.test_P4_concurrent_last_slot) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.901s
+
+OK
+Destroying test database for alias 'default' ('test_patient_tracker_demo')...

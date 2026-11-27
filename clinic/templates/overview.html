@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <div>
+      <h1>Admin dashboard</h1>
+      <p>Manage doctor accounts, patient assignments, and usage reports.</p>
+    </div>
+  </header>
+  <section class="card">
+    <h2>Clinic management</h2>
+    <ul class="rows">
+      <li>
+        <div>
+          <a href="/admin/doctors">Doctors</a>
+          <small>Create doctor accounts after checking registration details, or deactivate them.</small>
+        </div>
+      </li>
+      <li>
+        <div>
+          <a href="/admin/assignments">Assignments</a>
+          <small>Assign a dedicated doctor to each patient.</small>
+        </div>
+      </li>
+      <li>
+        <div>
+          <a href="/admin/usage">Usage</a>
+          <small>Registered patients and visits per day for a chosen date range.</small>
+        </div>
+      </li>
+    </ul>
+  </section>
+{% endblock %}

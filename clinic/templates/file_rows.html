@@ -1,0 +1,19 @@
+<ul class="rows">
+  {% for r in page %}
+    <li>
+      <div>
+        <a href="/records/{{ patient.code }}/reports/{{ r.pk }}"
+           target="_blank"
+           rel="noopener">{{ r.name }}</a>
+        {% if user.role == "doctor" and not r.seen %}
+          <span class="badge">New</span>
+        {% endif %}
+        <small>{{ r.at|date:"j M Y" }} · {{ r.size|filesizeformat }} · {% if r.mime == "image/jpeg" %}JPEG{% else %}PDF{% endif %}
+        </small>
+      </div>
+    </li>
+  {% empty %}
+    <li class="empty">No lab reports uploaded yet.</li>
+  {% endfor %}
+</ul>
+{% include "pager.html" %}

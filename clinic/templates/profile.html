@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <header class="heading">
+    <h1>My profile</h1>
+    <a class="primary" href="/patient/profile/edit">Edit medical history</a>
+  </header>
+  <section class="identity">
+    <div>
+      <span class="eyebrow">Patient record</span>
+      <h2>{{ patient.account.name }}</h2>
+      <code>{{ patient.code }}</code>
+    </div>
+    <div class="id-art" aria-hidden="true">
+      <svg>
+        <use href="{% static 'clinic/icons.svg' %}#pulse">
+        </use>
+      </svg>
+    </div>
+  </section>
+  <div class="profilegrid">
+    <section class="card">
+      <h2>Medical history</h2>
+      {% include "history_fields.html" %}
+    </section>
+    <section class="card doctorcard">
+      <span class="iconbox">
+        <svg class="icon">
+          <use href="{% static 'clinic/icons.svg' %}#stethoscope">
+          </use>
+        </svg>
+      </span>
+      <h2>Dedicated doctor</h2>
+      <p>{{ patient.doctor.account.name|default:"Awaiting doctor assignment" }}</p>
+      <a href="/patient/appointments">View appointments</a>
+    </section>
+  </div>
+{% endblock %}

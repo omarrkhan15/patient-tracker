@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <div>
+      <h1>Assigned patients</h1>
+      <p>Your patient list, ordered by upcoming checkup.</p>
+    </div>
+  </header>
+  <section class="card">
+    <form id="live-search" method="get" class="search">
+      <label for="query">Search name or patient ID</label>
+      <div>
+        <input type="search"
+               id="query"
+               name="q"
+               value="{{ q }}"
+               placeholder="Enter a name or patient ID">
+        <button class="secondary">Search</button>
+      </div>
+    </form>
+    <div id="patient-results" aria-live="polite">{% include "patients_list.html" %}</div>
+  </section>
+{% endblock %}

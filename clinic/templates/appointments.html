@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <h1>Appointments</h1>
+  </header>
+  <section class="card">
+    <h2>Upcoming checkups</h2>
+    <ul class="rows">
+      {% for b in bookings %}
+        <li>
+          <div>
+            <span class="badge">Booked</span>
+            <b>{{ b.slot.start|date:"D, j M Y · H:i" }}</b>
+            <small>{{ b.slot.doctor.account.name }} · {{ clinic_zone }}</small>
+          </div>
+        </li>
+      {% empty %}
+        <li class="empty">No upcoming appointment.</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>Book a checkup</h2>
+    {% if patient.doctor %}
+      <p class="sub">{{ patient.doctor.account.name }} · {{ clinic_zone }}</p>
+      {% regroup page by start|date:"Y-m-d" as days %}
+      {% for day in days %}
+        <div class="slotday">
+          <b>{{ day.list.0.start|date:"l, j F" }}</b>
+          <div class="slots">
+            {% for s in day.list %}
+              <a class="secondary" href="/patient/appointments/{{ s.pk }}/confirm">{{ s.start|date:"H:i" }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      {% empty %}
+        <p class="empty">No free times available.</p>
+      {% endfor %}
+      {% include "pager.html" %}
+    {% else %}
+      <p>Awaiting doctor assignment. Booking opens when the clinic assigns your doctor.</p>
+    {% endif %}
+  </section>
+  <section class="card">
+    <h2>Checkup reminders</h2>
+    <p>Receive a browser notification 24 hours and 1 hour before your checkup.</p>
+    {% csrf_token %}
+    <button type="button" class="secondary" id="push" data-key="{{ vapid }}">Enable reminders</button>
+    <p id="push-status" role="status">Checking permission…</p>
+  </section>
+{% endblock %}

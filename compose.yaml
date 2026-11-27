@@ -1,0 +1,73 @@
+name: patient-tracker
+x-app: &app
+  build: .
+  image: patient-tracker-local
+  environment: &env
+    KEY_DIR: /keys
+    PG_PASSWORD_FILE: /dbkey/password
+    PGHOST: db
+    PGDATABASE: patient_tracker_demo
+    PGUSER: tracker
+    EMAIL_HOST: mail
+    EMAIL_PORT: 1025
+    DEMO_MODE: ${DEMO_MODE:-1}
+    CLINIC_TIME_ZONE: ${CLINIC_TIME_ZONE:-Asia/Karachi}
+    VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:clinic@example.org}
+    ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+  volumes:
+    - appkeys:/keys:ro
+    - dbkey:/dbkey:ro
+services:
+  init:
+    <<: *app
+    command: python bootstrap.py
+    volumes:
+      - appkeys:/keys
+      - dbkey:/dbkey
+  db:
+    restart: unless-stopped
+    image: postgres:16-alpine
+    depends_on:
+      init: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_USER: tracker
+      POSTGRES_DB: patient_tracker_demo
+      POSTGRES_PASSWORD_FILE: /dbkey/password
+    volumes:
+      - dbkey:/dbkey:ro
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker -d patient_tracker_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  mail:
+    restart: unless-stopped
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:${INBOX_PORT:-8026}:8025"
+  setup:
+    <<: *app
+    command: sh -c "python manage.py migrate --noinput && python manage.py seed_demo --if-empty"
+    depends_on:
+      db: {condition: service_healthy}
+  web:
+    restart: unless-stopped
+    <<: *app
+    command: sh -c "python manage.py collectstatic --noinput && gunicorn tracker.wsgi -b 0.0.0.0:8000 -w 2 --access-logfile /dev/null"
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      mail: {condition: service_started}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8086}:8000"
+  worker:
+    restart: unless-stopped
+    <<: *app
+    command: python manage.py reminders
+    depends_on:
+      setup: {condition: service_completed_successfully}
+volumes:
+  appkeys:
+  dbkey:
+  database:
+

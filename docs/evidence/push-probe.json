@@ -1,0 +1,10 @@
+{
+  "permission": "granted",
+  "secure": true,
+  "serviceWorker": true,
+  "push": true,
+  "subscription": "AbortError: Registration failed - permission denied",
+  "browser": "158.0.8127.36",
+  "environment": "isolated Windows headless Chrome",
+  "observed_device_delivery": false
+}

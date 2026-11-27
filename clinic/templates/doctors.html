@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <h1>Doctors</h1>
+    <a class="primary" href="/admin/doctors/create">Create doctor</a>
+  </header>
+  <section class="card">
+    <ul class="rows">
+      {% for d in page %}
+        <li>
+          <div>
+            <strong>{{ d.account.name }}</strong>
+            <small>{{ d.registration }} · {{ d.account.email }}</small>
+          </div>
+          {% if d.account.is_active %}
+            <span class="badge">Active</span>
+            <a class="quiet" href="/admin/doctors/{{ d.pk }}/deactivate">Deactivate</a>
+          {% else %}
+            <span class="badge muted">Deactivated</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% include "pager.html" %}
+  </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <div class="authgrid">
+    <section class="photo">
+      <img src="{% static 'clinic/consultation.jpg' %}"
+           alt="Sunlit consultation room with a mint examination couch">
+      <div class="photocopy">
+        <span class="photo-rule"></span>
+        <h2>One record across visits.</h2>
+        <p>Medical history, lab reports, and checkup notes in one place.</p>
+      </div>
+    </section>
+    <section class="authbox">
+      <div class="auth-inner">
+        <h1>{{ title }}</h1>
+        <p class="sub">
+          {% if mode == "login" %}Sign in to your clinic workspace.{% elif mode == "signup" %}We’ll send a one-time code to verify your email.{% else %}Enter the code sent to {{ masked }}. It expires at {{ expiry|date:"H:i" }} ({{ clinic_zone }}).{% endif %}
+        </p>
+        <form method="post" class="stack">
+          {% csrf_token %}
+          {% include "fields.html" %}
+          <button class="primary wide">{{ button }}</button>
+        </form>
+        {% if mode == "login" %}
+          <p class="authlink">
+            New patient? <a href="/signup">Create patient account</a>
+          </p>
+        {% elif mode == "verify" %}
+          <p class="authlink">
+            Code not received? <a href="/signup">Go back and sign up again</a>
+          </p>
+        {% else %}
+          <p class="authlink">
+            <a href="/login">Back to sign in</a>
+          </p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+{% endblock %}
