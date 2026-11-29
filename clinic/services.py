@@ -73,3 +73,25 @@ def free_slots(patient):
     return Slot.objects.filter(
         doctor_id=patient.doctor_id, doctor__account__is_active=True, start__gt=clinic_now()
     ).exclude(pk__in=taken)
+
+
+def top_up_slots(only_if_needed=False):
+    """Create the demo's future free slots (days 1, 2, 3, 5, 7 at 09:00, 11:00, 14:00). Existing slots and bookings are untouched."""
+    if not settings.DEMO_MODE or not DemoState.objects.exists():
+        return None
+    doctors = Doctor.objects.filter(account__is_active=True)
+    if only_if_needed:
+        last = local_time(timezone.localdate() + timedelta(days=7), 9)
+        covered = Slot.objects.filter(start=last).values("doctor")
+        if not doctors.exclude(pk__in=covered).exists():
+            return 0
+    count = 0
+    for doctor in doctors:
+        for offset in (1, 2, 3, 5, 7):
+            for hour in (9, 11, 14):
+                at = local_time(timezone.localdate() + timedelta(days=offset), hour)
+                _, created = Slot.objects.get_or_create(
+                    doctor=doctor, start=at, defaults={"end": at + timedelta(minutes=30)}
+                )
+                count += int(created)
+    return count

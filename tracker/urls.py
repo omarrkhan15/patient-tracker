@@ -29,10 +29,13 @@ def cron_reminders(request):
         raise Http404
     from clinic.worker import dispatch_one
 
+    from clinic.services import top_up_slots
+
     count, stop = 0, time.monotonic() + 8
     while time.monotonic() < stop and dispatch_one():
         count += 1
-    return JsonResponse({"processed": count})
+    slots = top_up_slots(only_if_needed=True)  # keeps the demo's free slots current
+    return JsonResponse({"processed": count, "new_slots": slots or 0})
 
 
 def sw(request):
