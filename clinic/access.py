@@ -13,7 +13,10 @@ NAV = {
         ("Appointments", "/patient/appointments", "calendar"),
         ("Past visits", "/patient/visits", "history"),
     ],
-    "doctor": [("Assigned patients", "/doctor/patients", "users")],
+    "doctor": [
+        ("Assigned patients", "/doctor/patients", "users"),
+        ("Appointments", "/doctor/appointments", "calendar"),
+    ],
     "admin": [
         ("Overview", "/admin/overview", "grid"),
         ("Doctors", "/admin/doctors", "stethoscope"),

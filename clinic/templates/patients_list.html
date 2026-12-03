@@ -3,6 +3,7 @@
   <div class="tr th">
     <span>Patient</span>
     <span>Last visit</span>
+    <span>Next appointment</span>
   </div>
   {% for p in page %}
     <div class="tr">
@@ -12,6 +13,9 @@
       </div>
       <div>
         <span class="moblabel">Last visit</span>{{ p.last_visit|date:"j M Y"|default:"No past visit" }}
+      </div>
+      <div>
+        <span class="moblabel">Next appointment</span>{{ p.upcoming|date:"j M Y · H:i"|default:"No upcoming appointment" }}
       </div>
     </div>
   {% empty %}

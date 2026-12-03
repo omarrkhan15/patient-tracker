@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+  <header class="heading">
+    <div>
+      <h1>Appointments</h1>
+      <p>Checkups your assigned patients have booked with you.</p>
+    </div>
+  </header>
+  <section class="card">
+    <h2>Upcoming checkups</h2>
+    <ul class="rows">
+      {% for b in page %}
+        <li>
+          <div>
+            <span class="badge">Booked</span>
+            <b>{{ b.slot.start|date:"D, j M Y · H:i" }}</b>
+            <small>
+              <a href="/doctor/patients/{{ b.patient.code }}">{{ b.patient.account.name }}</a> · {{ b.patient.code }} · {{ clinic_zone }}
+            </small>
+          </div>
+        </li>
+      {% empty %}
+        <li class="empty">No upcoming appointment.</li>
+      {% endfor %}
+    </ul>
+    {% include "pager.html" %}
+  </section>
+{% endblock %}

@@ -141,6 +141,24 @@ def patients(request):
     )
 
 
+@role("doctor")
+def doctor_appointments(request):
+    doctor = request.user.doctor
+    bookings = (
+        Booking.objects.filter(
+            status="booked",
+            slot__doctor=doctor,
+            slot__start__gte=clinic_now(),
+            patient__doctor=doctor,
+        )
+        .select_related("slot", "patient__account")
+        .order_by("slot__start", "pk")
+    )
+    return render(
+        request, "doctor_appointments.html", {"title": "Appointments", "page": page(request, bookings)}
+    )
+
+
 def timeline(request, patient, doctor):
     histories = (
         History.objects.filter(patient=patient)

@@ -62,6 +62,7 @@ urlpatterns = [
     path("patient/reminders/enable", appt.subscribe),
     path("patient/reminders/status", appt.subscription_status),
     path("doctor/patients", rec.patients),
+    path("doctor/appointments", rec.doctor_appointments),
     path("doctor/patients/<str:code>", rec.record),
     path("doctor/patients/<str:code>/history/<int:pk>", rec.history_detail),
     path("doctor/patients/<str:code>/add-visit", rec.add_visit),
